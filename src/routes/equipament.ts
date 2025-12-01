@@ -241,7 +241,16 @@ router.post('/seed-available-equipments', async (req, res) => {
 
 router.post('/register', authenticateFirebase, async (req, res) => {
   try {
-    const { name, installationDate, type, location, status, selectedEquipment, specificFields } = req.body;
+    const {
+      name,
+      installationDate,
+      type,
+      location,
+      status,
+      selectedEquipment,
+      specificFields,
+      onlyOnSiteMaintenance = false
+    } = req.body;
     let parsedInstallationDate = installationDate;
     if (typeof installationDate === 'string' && installationDate.includes('/')) {
       const [day, month, year] = installationDate.split('/');
@@ -258,6 +267,7 @@ router.post('/register', authenticateFirebase, async (req, res) => {
       selectedEquipment,
       createdBy: req.uid,
       details: specificFields,
+      onlyOnSiteMaintenance,
     });
 
     const saved = await equipment.save();
@@ -336,6 +346,8 @@ router.get('/', authenticateFirebase, async (req, res) => {
         }
       })
     );
+
+    console.log(equipmentsWithTechnicians, 'equipmentsWithTechnicians');
 
     res.status(200).json(equipmentsWithTechnicians);
   } catch (error) {

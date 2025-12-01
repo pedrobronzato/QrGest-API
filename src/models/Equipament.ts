@@ -15,6 +15,7 @@ export interface IEquipment extends Document {
   status: 'active' | 'inactive' | 'maintenance' | 'out_of_order';
   createdBy: string;
   details?: { [key: string]: any };
+  onlyOnSiteMaintenance: boolean;
 }
 
 const EquipmentSchema = new Schema<IEquipment>(
@@ -41,6 +42,7 @@ const EquipmentSchema = new Schema<IEquipment>(
     selectedEquipment: { type: String, required: false },    
     details: { type: Schema.Types.Mixed, required: false },
     createdBy: { type: String, required: true },
+    onlyOnSiteMaintenance: { type: Boolean, default: false },
   },
   { timestamps: true }
 );

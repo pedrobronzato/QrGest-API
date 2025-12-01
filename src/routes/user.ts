@@ -91,7 +91,8 @@ router.get('/profile', authenticateFirebase, async (req, res) => {
             location: equipment.location,
             installationDate: equipment.installationDate,
             selectedEquipment: equipment.selectedEquipment,
-            assignedAt: assignment.assignedAt
+            assignedAt: assignment.assignedAt,
+            onlyOnSiteMaintenance: equipment.onlyOnSiteMaintenance
           };
         })
         .filter(equipment => equipment !== null);
